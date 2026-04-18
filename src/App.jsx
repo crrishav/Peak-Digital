@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 
+import NavBar from './components/navBar.jsx'
 import mainImage from './assets/pictures/main.png'
 import cutoutImage from './assets/pictures/coutout.png'
 
@@ -140,6 +141,9 @@ function App() {
   return (
     <div ref={containerRef} className="bg-black text-white font-['Space_Grotesk'] selection:bg-white selection:text-black">
       
+      {/* NAVIGATION */}
+      <NavBar />
+
       {/* 1. HERO PARALLAX SECTION */}
       <section ref={heroRootRef} className="relative h-screen w-full overflow-hidden bg-black z-10">
         {/* Base Layer (Sky + Mountain) Z-0 */}
@@ -150,19 +154,19 @@ function App() {
           className="absolute inset-x-0 bottom-[-15vh] w-full h-[115vh] object-cover object-[center_62%] z-0"
         />
 
-        {/* Text Layer Z-10 - Removed mix-blend and shifted it up so it's fully visible at start */}
+        {/* Text Layer Z-10 - Adjusted placement and scaling for mobile multiline, pushed right slightly for visual alignment */}
         <div
           ref={titleRef}
-          className="absolute inset-0 z-10 flex items-start justify-center pt-[12vh] md:pt-[15vh] px-4 pointer-events-none"
+          className="absolute inset-0 z-10 flex items-start justify-center pt-[15vh] md:pt-[17vh] px-4 pointer-events-none md:pl-[3vw]"
         >
           <MotionH1
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, ease: 'easeOut', delay: 0.2 }}
-            className="text-center font-['Bricolage_Grotesque'] text-[15vw] md:text-[12vw] font-extrabold uppercase leading-[0.8] tracking-widest text-[#F0F0F0]"
+            className="text-center font-['Bricolage_Grotesque'] text-[22vw] sm:text-[18vw] md:text-[8vw] lg:text-[7.5vw] xl:text-[7vw] font-extrabold uppercase leading-[0.8] md:leading-none tracking-widest text-[#F0F0F0]"
             style={{ textShadow: '0px 4px 50px rgba(0,0,0,0.5)' }}
           >
-            Peak <br /> Digital
+            Peak <br className="block md:hidden" /> Digital
           </MotionH1>
         </div>
 
@@ -174,6 +178,7 @@ function App() {
           className="absolute inset-x-0 bottom-[-5vh] z-20 w-full h-[105vh] object-cover object-[center_62%] pointer-events-none"
         />
 
+        {/* Gradient transitioning from black out of the photographic mountain into our dark theme */}
         <div className="absolute bottom-0 w-full h-40 bg-gradient-to-t from-black via-black/80 to-transparent z-30 pointer-events-none" />
       </section>
 
@@ -203,12 +208,12 @@ function App() {
 
       {/* 3. MARQUEE SECTION */}
       <section className="relative w-full bg-zinc-950 z-30 py-20 border-y border-zinc-900 overflow-hidden flex items-center">
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-zinc-950 to-transparent z-10 pointers-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-zinc-950 to-transparent z-10 pointers-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-zinc-950 to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-zinc-950 to-transparent z-10 pointer-events-none" />
         
-        <div ref={marqueeRef} className="flex whitespace-nowrap opacity-50">
+        <div ref={marqueeRef} className="flex whitespace-nowrap text-white opacity-50">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="flex items-center space-x-16 px-8 text-3xl font-bold uppercase tracking-widest font-['Bricolage_Grotesque']">
+            <div key={i} className="flex items-center space-x-16 px-8 text-3xl font-bold uppercase tracking-widest font-['Bricolage_Grotesque'] drop-shadow-sm">
               <span>Next.js</span>
               <span className="text-zinc-700 mx-4">•</span>
               <span>GSAP</span>
@@ -232,7 +237,7 @@ function App() {
             <p className="text-sm md:text-base font-bold uppercase tracking-[0.3em] text-zinc-500 mb-8">
               Our Expertise
             </p>
-            <h2 className="font-['Bricolage_Grotesque'] text-4xl md:text-6xl lg:text-7xl leading-tight">
+            <h2 className="font-['Bricolage_Grotesque'] text-4xl md:text-6xl lg:text-7xl leading-tight text-white">
               A bespoke <br />approach.
             </h2>
           </div>
@@ -246,7 +251,7 @@ function App() {
             <div key={item.id} className="group relative w-[85vw] md:w-[45vw] h-[50vh] md:h-[60vh] flex-shrink-0 bg-zinc-900/40 border border-zinc-800 ml-6 md:ml-8 p-8 md:p-10 flex flex-col justify-between overflow-hidden transition-colors hover:bg-zinc-800/60 duration-500 rounded-2xl">
               <div className="text-zinc-700/50 font-['Bricolage_Grotesque'] text-6xl md:text-8xl font-bold transition-colors group-hover:text-white/20 delay-100">{item.id}</div>
               <div>
-                <h3 className="text-2xl md:text-4xl lg:text-5xl font-['Bricolage_Grotesque'] mb-3 md:mb-4">{item.title}</h3>
+                <h3 className="text-2xl md:text-4xl lg:text-5xl font-['Bricolage_Grotesque'] mb-3 md:mb-4 text-white">{item.title}</h3>
                 <p className="text-zinc-400 text-base md:text-lg max-w-sm">{item.desc}</p>
               </div>
             </div>
@@ -262,7 +267,7 @@ function App() {
             <p className="reveal-text text-sm md:text-base font-bold uppercase tracking-[0.3em] text-zinc-500 mb-6">
               How we work
             </p>
-            <h2 className="reveal-text font-['Bricolage_Grotesque'] text-4xl md:text-6xl lg:text-7xl leading-tight">
+            <h2 className="reveal-text font-['Bricolage_Grotesque'] text-4xl md:text-6xl lg:text-7xl leading-tight text-white">
               Elevating the <br className="hidden md:block"/> standard process.
             </h2>
           </div>
@@ -280,7 +285,7 @@ function App() {
               <div key={idx} className="reveal-text relative mb-24 last:mb-0">
                 <div className="absolute -left-[39px] md:-left-[71px] top-1 w-4 h-4 rounded-full bg-black border-2 border-zinc-600 outline outline-4 outline-black" />
                 <span className="text-zinc-600 font-bold font-['Bricolage_Grotesque'] text-2xl md:text-3xl mb-2 block tracking-widest">Phase 0{idx+1}</span>
-                <h3 className="text-3xl md:text-5xl font-['Bricolage_Grotesque'] mb-6">{step.title}</h3>
+                <h3 className="text-3xl md:text-5xl font-['Bricolage_Grotesque'] mb-6 text-white">{step.title}</h3>
                 <p className="text-zinc-400 text-lg md:text-xl max-w-2xl leading-relaxed">{step.desc}</p>
               </div>
             ))}
@@ -292,11 +297,13 @@ function App() {
       <footer className="relative w-full bg-black z-30 py-32 pb-12 px-6 md:px-16 lg:px-24 overflow-hidden border-t border-zinc-900">
         <div className="max-w-7xl mx-auto flex flex-col gap-24 md:gap-32">
           <div className="flex flex-col md:flex-row justify-between items-start gap-12">
-            <h2 className="reveal-text font-['Bricolage_Grotesque'] text-5xl md:text-7xl lg:text-8xl xl:text-9xl leading-[0.9]">
+            <h2 className="reveal-text font-['Bricolage_Grotesque'] text-5xl md:text-7xl lg:text-8xl xl:text-9xl leading-[0.9] text-white">
               Reach the <br /> <span className="italic text-zinc-500">Summit.</span>
             </h2>
-            <div className="flex flex-col gap-4 text-zinc-400 text-lg md:text-xl font-medium md:text-right mt-4 md:mt-0">
-              <p className="text-zinc-600 text-sm uppercase tracking-widest font-bold mb-2">Start a Project</p>
+            <div className="flex flex-col gap-4 text-zinc-400 text-lg md:text-xl font-medium md:text-right mt-4 md:mt-0 items-start md:items-end">
+              <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="bg-white text-black px-8 py-4 rounded-full font-bold uppercase tracking-[0.15em] text-sm hover:bg-zinc-200 transition-colors duration-300 md:mb-2">
+                Start a Project
+              </button>
               <a href="#" className="hover:text-white transition-colors duration-300">hello@peakdigital.com</a>
               <a href="#" className="hover:text-white transition-colors duration-300">+1 (800) 123-4567</a>
             </div>
@@ -318,4 +325,5 @@ function App() {
 }
 
 export default App
+
 
