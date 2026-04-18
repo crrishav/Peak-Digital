@@ -1,49 +1,44 @@
 # Peak Digital Website
 
-Marketing website for Peak Digital, a web design agency focused on high-conversion brand and website experiences.
+Marketing site for Peak Digital, built for fast loading, clean routing, and Tailwind-first UI development.
 
-## Stack
+## Tech Stack
 
-- React + Vite
-- React Router (`src/route.jsx`) for route definitions
-- Tailwind CSS v4 (via `@tailwindcss/vite`)
-- Lenis for smooth scrolling
+- React 19 + Vite 7
+- React Router for route management
+- Tailwind CSS v4 via @tailwindcss/vite
+- Lenis for smooth scrolling behavior
 
-## Project Structure
+## Key Files
 
-- `src/main.jsx`: application bootstrap only
-- `src/route.jsx`: route configuration only
-- `src/App.jsx`: homepage layout and sections
-- `src/index.css`: Tailwind import and font imports
+- src/main.jsx: app bootstrap and router mount
+- src/route.jsx: route definitions
+- src/App.jsx: homepage sections and Lenis init
+- src/index.css: Tailwind import and global styles
 
-## Scripts
+## Available Scripts
 
-- `npm run dev`: start development server
-- `npm run build`: create production build
-- `npm run preview`: preview production build
-- `npm run lint`: run ESLint
+- npm run dev: run local dev server
+- npm run build: create production build
+- npm run preview: preview production output
+- npm run lint: run ESLint checks
 
-## Setup
+## Quick Start
 
-1. Install dependencies:
+~~~bash
+npm install
+npm run dev
+~~~
 
-	```bash
-	npm install
-	```
+## Build and Preview
 
-2. Start local development:
+~~~bash
+npm run build
+npm run preview
+~~~
 
-	```bash
-	npm run dev
-	```
+## Development Notes
 
-3. Build for production:
-
-	```bash
-	npm run build
-	```
-
-## Notes
-
-- Styling is Tailwind-first; legacy component CSS files were removed.
-- Lenis is initialized in `App.jsx` for smooth page scrolling.
+- Styling is Tailwind-first; avoid adding separate component CSS unless required.
+- Keep routing logic in src/route.jsx and UI composition in page/component files.
+- Smooth scrolling is managed in src/App.jsx through Lenis setup.
