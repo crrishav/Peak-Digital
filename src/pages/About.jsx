@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import meImage from '../assets/me.jpg'
+import kishoreImage from '../assets/kishore.jpg'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -98,7 +99,7 @@ export default function About() {
           </div>
           
           <div className="mt-32">
-            <h2 className="reveal-text font-['Bricolage_Grotesque'] text-4xl mb-12 text-white">The Founder</h2>
+            <h2 className="reveal-text font-['Bricolage_Grotesque'] text-4xl mb-12 text-white">Our Team</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               <a 
                 href="https://www.instagram.com/crrishav/" 
@@ -114,7 +115,28 @@ export default function About() {
                   />
                 </div>
                 <h3 className="text-2xl font-['Bricolage_Grotesque'] text-white mb-2">Rishav Chaudhary</h3>
-                <p className="text-zinc-500 uppercase tracking-widest text-xs font-bold">Creative Director</p>
+                <p className="text-zinc-500 uppercase tracking-widest text-xs font-bold">Founder, Creative Director & Senior Developer</p>
+                <div className="mt-4 flex items-center gap-2 text-xs font-bold text-white/50 group-hover:text-white transition-colors uppercase tracking-widest">
+                  <span>Instagram</span>
+                  <span>→</span>
+                </div>
+              </a>
+
+              <a
+                href="https://www.instagram.com/kixhz_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="reveal-text p-8 border border-zinc-800 rounded-xl bg-zinc-900/30 hover:bg-zinc-800 transition-colors group block relative overflow-hidden"
+              >
+                <div className="w-full h-64 md:h-72 bg-zinc-800 rounded-lg mb-6 overflow-hidden">
+                  <img
+                    src={kishoreImage}
+                    alt="Kishore"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <h3 className="text-2xl font-['Bricolage_Grotesque'] text-white mb-2">Kishore</h3>
+                <p className="text-zinc-500 uppercase tracking-widest text-xs font-bold">Co-founder & Project Manager</p>
                 <div className="mt-4 flex items-center gap-2 text-xs font-bold text-white/50 group-hover:text-white transition-colors uppercase tracking-widest">
                   <span>Instagram</span>
                   <span>→</span>
