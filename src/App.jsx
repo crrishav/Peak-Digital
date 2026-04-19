@@ -2,11 +2,11 @@ import { useLayoutEffect, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 
 
 import mainImage from './assets/pictures/main.png'
 import cutoutImage from './assets/pictures/coutout.png'
+import faisanKakaImg from './assets/screenshot.PNG'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -21,33 +21,6 @@ function App() {
   const horizontalRootRef = useRef(null)
   const horizontalContentRef = useRef(null)
   const marqueeRef = useRef(null)
-
-  // Lenis Setup
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      mouseMultiplier: 1,
-      smoothTouch: false,
-      touchMultiplier: 2,
-      infinite: false,
-    })
-
-    lenis.on('scroll', ScrollTrigger.update)
-
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000)
-    })
-    gsap.ticker.lagSmoothing(0)
-
-    return () => {
-      gsap.ticker.remove((time) => lenis.raf(time * 1000))
-      lenis.destroy()
-    }
-  }, [])
 
   // GSAP Animations
   useLayoutEffect(() => {
@@ -256,6 +229,55 @@ function App() {
             </div>
           ))}
           <div className="w-[10vw] flex-shrink-0" />
+        </div>
+      </section>
+
+      {/* 4.5 SELECTED WORK PREVIEW */}
+      <section className="relative w-full bg-black z-30 py-24 md:py-48 px-6 md:px-16 lg:px-24">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-24 gap-8">
+            <div className="max-w-2xl">
+              <p className="reveal-text text-sm md:text-base font-bold uppercase tracking-[0.3em] text-zinc-500 mb-6">
+                Selected Work
+              </p>
+              <h2 className="reveal-text font-['Bricolage_Grotesque'] text-5xl md:text-7xl lg:text-8xl leading-[0.9] text-white font-bold">
+                Digital <br />
+                <span className="text-zinc-600 italic font-medium">Elevated.</span>
+              </h2>
+            </div>
+            <motion.a 
+              whileHover={{ x: 10 }}
+              href="/work" 
+              className="reveal-text flex items-center gap-4 text-zinc-400 hover:text-white transition-colors group"
+            >
+              <span className="text-sm md:text-base font-bold uppercase tracking-widest">View All Projects</span>
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-zinc-800 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </div>
+            </motion.a>
+          </div>
+
+          <div className="group relative w-full aspect-[4/3] md:aspect-[21/9] overflow-hidden rounded-2xl md:rounded-[3rem] border border-white/5 bg-zinc-900">
+            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors duration-700 z-10" />
+            <img 
+              src={faisanKakaImg} 
+              alt="Faisan Kaka" 
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+            />
+            <div className="absolute bottom-6 left-6 md:bottom-16 md:left-16 z-20">
+              <div className="flex flex-wrap items-center gap-3 mb-3 md:mb-4">
+                <span className="px-3 py-1 md:px-4 md:py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/10 text-[9px] md:text-xs font-bold uppercase tracking-widest text-white">
+                  eCommerce
+                </span>
+                <span className="px-3 py-1 md:px-4 md:py-1 rounded-full bg-amber-500/20 backdrop-blur-md border border-amber-500/30 text-[9px] md:text-xs font-bold uppercase tracking-widest text-amber-500">
+                  In Development
+                </span>
+              </div>
+              <h3 className="font-['Bricolage_Grotesque'] text-3xl md:text-6xl font-bold text-white mb-2 md:mb-4">Faisan Kaka</h3>
+              <p className="text-zinc-300 text-base md:text-lg max-w-lg hidden md:block">A premium fashion storefront redefining the digital shopping experience.</p>
+            </div>
+            <a href="/work" className="absolute inset-0 z-30" />
+          </div>
         </div>
       </section>
 

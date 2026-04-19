@@ -34,6 +34,7 @@ export default function NavBar() {
 
   const navLinks = [
     { name: 'Home', path: '/' },
+    { name: 'Work', path: '/work' },
     { name: 'About', path: '/about' },
     { name: 'Expertise', path: '/expertise' },
     { name: 'Process', path: '/process' }
@@ -73,6 +74,7 @@ export default function NavBar() {
 
         {/* Desktop Links */}
         <div className="hidden md:flex gap-12 text-xs font-bold uppercase tracking-[0.2em] text-zinc-400 translate-x-4 md:translate-x-8 mix-blend-difference">
+          <Link to="/work" className={`hover:text-white transition-colors duration-300 ${location.pathname === '/work' ? 'text-white' : ''}`}>Work</Link>
           <Link to="/about" className={`hover:text-white transition-colors duration-300 ${location.pathname === '/about' ? 'text-white' : ''}`}>About</Link>
           <Link to="/expertise" className={`hover:text-white transition-colors duration-300 ${location.pathname === '/expertise' ? 'text-white' : ''}`}>Expertise</Link>
           <Link to="/process" className={`hover:text-white transition-colors duration-300 ${location.pathname === '/process' ? 'text-white' : ''}`}>Process</Link>
@@ -167,8 +169,7 @@ export default function NavBar() {
                 className="flex flex-col gap-2 text-zinc-500 uppercase tracking-widest text-[10px] sm:text-xs font-bold text-right"
               >
                 <span className="text-white/40 mb-2">Social</span>
-                <a href="#" className="hover:text-white transition-colors">Instagram</a>
-                <a href="#" className="hover:text-white transition-colors">Twitter X</a>
+                <a href="https://www.instagram.com/peeakdigital/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Instagram</a>
               </motion.div>
             </div>
           </motion.div>

@@ -2,37 +2,12 @@ import { useLayoutEffect, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Process() {
   const containerRef = useRef(null)
-
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      direction: 'vertical',
-      gestureDirection: 'vertical',
-      smooth: true,
-      mouseMultiplier: 1,
-      smoothTouch: false,
-      touchMultiplier: 2,
-      infinite: false,
-    })
-
-    lenis.on('scroll', ScrollTrigger.update)
-    gsap.ticker.add((time) => lenis.raf(time * 1000))
-    gsap.ticker.lagSmoothing(0)
-
-    window.scrollTo(0, 0)
-    return () => {
-      gsap.ticker.remove((time) => lenis.raf(time * 1000))
-      lenis.destroy()
-    }
-  }, [])
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {

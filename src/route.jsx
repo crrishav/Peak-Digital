@@ -4,6 +4,7 @@ import App from './App.jsx'
 import About from './pages/About.jsx'
 import Expertise from './pages/Expertise.jsx'
 import Process from './pages/Process.jsx'
+import Work from './pages/Work.jsx'
 
 export const router = createBrowserRouter([
   {
@@ -13,6 +14,10 @@ export const router = createBrowserRouter([
       {
         path: '/',
         element: <App />,
+      },
+      {
+        path: '/work',
+        element: <Work />,
       },
       {
         path: '/about',

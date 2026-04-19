@@ -18,10 +18,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-12 pt-8 border-t border-zinc-900 text-xs md:text-sm text-zinc-600 font-medium uppercase tracking-widest">
           <p>© {new Date().getFullYear()} Peak Digital. All rights reserved.</p>
           <div className="flex flex-wrap gap-6 md:gap-8">
-            <a href="#" className="hover:text-white transition-colors duration-300">Twitter</a>
-            <a href="#" className="hover:text-white transition-colors duration-300">Instagram</a>
-            <a href="#" className="hover:text-white transition-colors duration-300">LinkedIn</a>
-            <a href="#" className="hover:text-white transition-colors duration-300">Dribbble</a>
+            <a href="https://www.instagram.com/peeakdigital/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-300">Instagram</a>
           </div>
         </div>
       </div>
