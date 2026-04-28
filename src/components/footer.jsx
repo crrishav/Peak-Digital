@@ -1,4 +1,8 @@
 export default function Footer() {
+  const contactEmail = 'peakdigital.agency23@gmail.com'
+  const contactPhone = '+91 8778284780'
+  const whatsappHref = 'https://wa.me/918778284780'
+
   return (
     <footer className="relative w-full bg-black z-30 py-32 pb-12 px-6 md:px-16 lg:px-24 border-t border-zinc-900">
       <div className="max-w-7xl mx-auto flex flex-col gap-24 md:gap-32">
@@ -7,11 +11,11 @@ export default function Footer() {
             Reach the <br /> <span className="italic text-zinc-500">Summit.</span>
           </h2>
           <div className="flex flex-col gap-4 text-zinc-400 text-lg md:text-xl font-medium md:text-right mt-4 md:mt-0 items-start md:items-end">
-            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="bg-white text-black px-8 py-4 rounded-full font-bold uppercase tracking-[0.15em] text-sm hover:bg-zinc-200 transition-colors duration-300 md:mb-2">
+            <a href={`mailto:${contactEmail}?subject=${encodeURIComponent('Start a Project - Peak Digital')}`} className="bg-white text-black px-8 py-4 rounded-full font-bold uppercase tracking-[0.15em] text-sm hover:bg-zinc-200 transition-colors duration-300 md:mb-2">
               Start a Project
-            </button>
-            <a href="#" className="hover:text-white transition-colors duration-300">hello@peakdigital.com</a>
-            <a href="#" className="hover:text-white transition-colors duration-300">+1 (800) 123-4567</a>
+            </a>
+            <a href={`mailto:${contactEmail}`} className="hover:text-white transition-colors duration-300">{contactEmail}</a>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-300">{contactPhone}</a>
           </div>
         </div>
         

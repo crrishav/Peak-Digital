@@ -3,6 +3,11 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import Logo from './Logo.jsx'
 
+const contactEmail = 'peakdigital.agency23@gmail.com'
+const contactPhone = '+91 8778284780'
+const mailtoHref = `mailto:${contactEmail}?subject=${encodeURIComponent('Let\'s Talk - Peak Digital')}`
+const whatsappHref = 'https://wa.me/918778284780'
+
 export default function NavBar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -81,9 +86,9 @@ export default function NavBar() {
         </div>
 
         <div className="flex items-center gap-4 z-50">
-          <Link to="/contact" className="hidden sm:block border border-white/20 rounded-full px-6 py-2 md:py-3 text-[10px] md:text-xs font-bold uppercase tracking-[0.1em] text-white hover:bg-white hover:text-black transition-all duration-300">
+          <a href={mailtoHref} className="hidden sm:block border border-white/20 rounded-full px-6 py-2 md:py-3 text-[10px] md:text-xs font-bold uppercase tracking-[0.1em] text-white hover:bg-white hover:text-black transition-all duration-300">
             Let's Talk
-          </Link>
+          </a>
           
           {/* Luxury Mobile Hamburger Toggle */}
           <button 
@@ -158,8 +163,8 @@ export default function NavBar() {
                 className="flex flex-col gap-2 text-zinc-500 uppercase tracking-widest text-[10px] sm:text-xs font-bold"
               >
                 <span className="text-white/40 mb-2">Contact</span>
-                <a href="#" className="hover:text-white transition-colors">hello@peakdigital.com</a>
-                <a href="#" className="hover:text-white transition-colors">+1 (234) 567-890</a>
+                <a href={`mailto:${contactEmail}`} className="hover:text-white transition-colors">{contactEmail}</a>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">{contactPhone}</a>
               </motion.div>
               
               <motion.div 
